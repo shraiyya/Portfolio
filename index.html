@@ -16,13 +16,63 @@ aside{background:#143c33;color:#fff;padding:5%;border-radius:14px;margin-bottom:
 h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.045em}aside h2{font-size:clamp(26px,4vw,45px);line-height:1.1;max-width:31ch}
 section{padding:4% 0}article{display:grid;grid-template-columns:34% 1fr;gap:5%;padding:23px 0;border-top:1px solid #d4dcd3}h3{margin:0;font-size:19px}summary{cursor:pointer;padding:18px 0}details div{columns:3;overflow-wrap:anywhere}details a{display:block;padding:5px 0;font-size:15px}
 @media(max-width:720px){header,article{display:block}svg{display:none}h3{margin-bottom:9px}details div{columns:1}nav{font-size:14px}header{padding:50px 0}small{letter-spacing:0}}
+
+:root{color-scheme:dark;--green:#ceff60;--lav:#baa5ff;--line:#31303c}
+html{scroll-behavior:smooth}
+body{width:min(90%,1240px);background:#0d0d12;color:#f5f4fc;font-family:Arial,sans-serif}
+nav{padding:17px 0}nav b{font:bold 21px Arial;letter-spacing:-1px}nav i{vertical-align:middle;font-size:32px}
+i,small,summary,a:hover{font-style:normal;color:var(--green)}
+a{color:inherit;text-decoration:none}article a,footer a,aside a{ text-decoration:underline}
+header,section,article,footer{border-color:var(--line)}
+header{grid-template-columns:49% 51%;padding:4% 0 6%;min-height:min(69vh,740px)}
+h1,h2{font:600 clamp(60px,7.9vw,110px)/.94 Arial;letter-spacing:-.075em}
+h1{margin:30px 0}h1 i{color:var(--green)}
+header p{color:#bcbac8;max-width:41ch;font-size:clamp(17px,1.5vw,21px)}
+strong{color:white;font-weight:500}
+.cta,.cta:hover{background:var(--green);color:#131313;font-weight:bold;font-size:16px;padding:15px 23px;transition:.25s}
+.cta:hover{transform:translateY(-4px);box-shadow:0 7px 26px #ceff6033}
+.stage{text-align:center;container-type:inline-size;font:12px monospace;color:#bbb8cd}
+.scene{height:87cqw;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(ellipse,#6954cf55,transparent 69%),radial-gradient(#ffffff21 .8px,transparent 1px) center/22px 22px;mask-image:radial-gradient(ellipse,black 60%,transparent 78%)}
+.scene:active{cursor:grabbing}
+#model,.block{width:0;height:0;transform-style:preserve-3d}
+.block{position:absolute}
+.face{position:absolute;width:16cqw;height:16cqw;left:-8cqw;top:-8cqw;display:grid;place-items:center;border-radius:1.9cqw;backface-visibility:hidden;background:linear-gradient(135deg,var(--a),var(--b) 70%,var(--a) 155%);box-shadow:inset 0 0 0 .21cqw #ffffff68,inset .55cqw .65cqw .95cqw #fff5,inset -.8cqw -.8cqw 1.3cqw #16113d66;font:bold 6cqw Arial;color:#170e3c}
+.face:before{content:"";position:absolute;inset:6%;border:1px solid #fff3;border-radius:13%}
+.block:hover .face{outline:2px solid white}
+.tools{display:flex;justify-content:center;gap:8px;margin:5px 0 14px}
+button{cursor:pointer;background:#1d1d28;border:1px solid #454453;padding:10px 16px;border-radius:30px;font:14px Arial;color:white}
+button:hover,button:focus-visible{color:#111;background:var(--lav)}
+aside{background:var(--lav);color:#181130;position:relative;overflow:hidden;border-radius:26px}
+aside small,aside a{color:inherit}aside h2{max-width:22ch;letter-spacing:-.045em}
+aside:after{content:"";position:absolute;right:-5%;top:8%;width:36%;aspect-ratio:1;background:repeating-radial-gradient(circle,#241648 0 2px,transparent 3px 10px);border-radius:50%;transform:skew(-14deg);pointer-events:none}
+h2{font-size:clamp(38px,5vw,72px);margin:28px 0 44px}
+section{padding:7% 0;counter-reset:item}
+article{counter-increment:item;transition:.25s;color:#c2c0cc;grid-template-columns:36% 1fr}
+article:hover{background:#191821;padding-inline:1%}
+h3{color:white;font-size:21px}h3:before{content:"0" counter(item);font:13px monospace;color:var(--lav);margin-right:16px}
+#projects article{cursor:pointer}#projects article:hover h3{color:var(--green)}
+dialog{background:#1c1928;color:white;padding:32px;border:1px solid #716690;border-radius:24px;width:min(75vw,460px)}
+dialog::backdrop{background:#080815bb;backdrop-filter:blur(8px)}dialog h2{font-size:38px;margin:22px 0}dialog button{float:right}
+@media(max-width:980px){aside:after{opacity:.12}header{min-height:0}}
+@media(max-width:720px){header{padding:36px 0}h1{font-size:15.6vw;margin:20px 0}header p{margin-bottom:20px}.stage{margin-top:12px}nav b{font-size:0}nav i{font-size:26px}small{font-size:11px}aside{padding:8%}aside h2{margin-bottom:20px}section{padding:42px 0}h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#projects article{position:relative;padding:28px 22% 28px 0;align-items:center;min-height:96px;overflow:hidden}
+.art{position:absolute;right:1%;top:50%;width:18%;transform:translateY(-50%)}
+.art svg{display:block;width:100%;transition:transform .6s}
+article:hover .art svg{transform:scale(1.16) rotate(12deg)}
+@media(max-width:720px){#projects article{padding-right:0}#projects h3{padding-right:70px}.art{width:64px;top:30px}}
+@media(prefers-reduced-motion:reduce){article:hover .art svg{transform:none}}
 </style>
-<nav><b>SP ✳</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/shraiyya">GitHub ↗</a></nav>
-<main><header><div><small>FORWARD DEPLOYED ENGINEERING / GENAI</small>
-<h1>Shreya<br>Pawaskar</h1>
-<p>I build AI systems with the teams who use them. At the AWS Generative AI Innovation Center, I work with customers from the first prototype through evaluation and launch.</p>
+<nav><b><i>✳</i> SP</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/shraiyya">GitHub ↗</a></nav>
+<main><header><div><small>● &nbsp; FORWARD DEPLOYED ENGINEERING</small>
+<h1>Shreya<br>Pawaskar<i>.</i></h1>
+<p>I build AI agents, search systems and evaluation tools with customers at the <strong>AWS Generative AI Innovation Center.</strong></p>
 <a class="cta" href="#work">Explore my work ↓</a><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a></div>
-<svg viewBox="0 0 440 440" aria-hidden="true" fill="none" stroke="#08735f"><ellipse cx="220" cy="220" rx="197" ry="56" transform="rotate(0 220 220)"/><ellipse cx="220" cy="220" rx="196.2" ry="57.6" transform="rotate(4 220 220)"/><ellipse cx="220" cy="220" rx="195.4" ry="59.2" transform="rotate(8 220 220)"/><ellipse cx="220" cy="220" rx="194.6" ry="60.8" transform="rotate(12 220 220)"/><ellipse cx="220" cy="220" rx="193.8" ry="62.4" transform="rotate(16 220 220)"/><ellipse cx="220" cy="220" rx="193" ry="64" transform="rotate(20 220 220)"/><ellipse cx="220" cy="220" rx="192.2" ry="65.6" transform="rotate(24 220 220)"/><ellipse cx="220" cy="220" rx="191.4" ry="67.2" transform="rotate(28 220 220)"/><ellipse cx="220" cy="220" rx="190.6" ry="68.8" transform="rotate(32 220 220)"/><ellipse cx="220" cy="220" rx="189.8" ry="70.4" transform="rotate(36 220 220)"/><ellipse cx="220" cy="220" rx="189" ry="72" transform="rotate(40 220 220)"/><ellipse cx="220" cy="220" rx="188.2" ry="73.6" transform="rotate(44 220 220)"/><ellipse cx="220" cy="220" rx="187.4" ry="75.2" transform="rotate(48 220 220)"/><ellipse cx="220" cy="220" rx="186.6" ry="76.8" transform="rotate(52 220 220)"/><ellipse cx="220" cy="220" rx="185.8" ry="78.4" transform="rotate(56 220 220)"/><ellipse cx="220" cy="220" rx="185" ry="80" transform="rotate(60 220 220)"/><ellipse cx="220" cy="220" rx="184.2" ry="81.6" transform="rotate(64 220 220)"/><ellipse cx="220" cy="220" rx="183.4" ry="83.2" transform="rotate(68 220 220)"/><ellipse cx="220" cy="220" rx="182.6" ry="84.8" transform="rotate(72 220 220)"/><ellipse cx="220" cy="220" rx="181.8" ry="86.4" transform="rotate(76 220 220)"/><ellipse cx="220" cy="220" rx="181" ry="88" transform="rotate(80 220 220)"/><ellipse cx="220" cy="220" rx="180.2" ry="89.6" transform="rotate(84 220 220)"/><ellipse cx="220" cy="220" rx="179.4" ry="91.2" transform="rotate(88 220 220)"/><ellipse cx="220" cy="220" rx="178.6" ry="92.80000000000001" transform="rotate(92 220 220)"/><ellipse cx="220" cy="220" rx="177.8" ry="94.4" transform="rotate(96 220 220)"/><ellipse cx="220" cy="220" rx="177" ry="96" transform="rotate(100 220 220)"/><ellipse cx="220" cy="220" rx="176.2" ry="97.6" transform="rotate(104 220 220)"/><ellipse cx="220" cy="220" rx="175.4" ry="99.2" transform="rotate(108 220 220)"/><ellipse cx="220" cy="220" rx="174.6" ry="100.80000000000001" transform="rotate(112 220 220)"/><ellipse cx="220" cy="220" rx="173.8" ry="102.4" transform="rotate(116 220 220)"/><ellipse cx="220" cy="220" rx="173" ry="104" transform="rotate(120 220 220)"/><ellipse cx="220" cy="220" rx="172.2" ry="105.6" transform="rotate(124 220 220)"/><ellipse cx="220" cy="220" rx="171.4" ry="107.2" transform="rotate(128 220 220)"/><ellipse cx="220" cy="220" rx="170.6" ry="108.80000000000001" transform="rotate(132 220 220)"/><ellipse cx="220" cy="220" rx="169.8" ry="110.4" transform="rotate(136 220 220)"/><ellipse cx="220" cy="220" rx="169" ry="112" transform="rotate(140 220 220)"/><ellipse cx="220" cy="220" rx="168.2" ry="113.6" transform="rotate(144 220 220)"/><ellipse cx="220" cy="220" rx="167.4" ry="115.2" transform="rotate(148 220 220)"/><ellipse cx="220" cy="220" rx="166.6" ry="116.80000000000001" transform="rotate(152 220 220)"/><ellipse cx="220" cy="220" rx="165.8" ry="118.4" transform="rotate(156 220 220)"/><ellipse cx="220" cy="220" rx="165" ry="120" transform="rotate(160 220 220)"/><ellipse cx="220" cy="220" rx="164.2" ry="121.60000000000001" transform="rotate(164 220 220)"/><ellipse cx="220" cy="220" rx="163.4" ry="123.2" transform="rotate(168 220 220)"/><ellipse cx="220" cy="220" rx="162.6" ry="124.8" transform="rotate(172 220 220)"/><circle cx="220" cy="220" r="39" fill="#ff7744" stroke="none"/></svg></header>
+<div class="stage">
+<div class="scene" aria-hidden="true"><div id="model"></div></div>
+<div class="tools"><button id="spin" aria-label="Rotate cube">↻</button><button id="explode">Expand cube</button><button id="motion">Pause</button></div>
+<span>Drag to rotate · Tap a block for a case study</span></div></header>
 <aside><small>AWS MACHINE LEARNING BLOG / CO-AUTHOR</small><h2>Agentic retrieval for Amazon Bedrock Managed Knowledge Base</h2><p>What happens when one search can’t answer the whole question? We tested how well an agent can follow clues across documents.</p><a href="https://aws.amazon.com/blogs/machine-learning/agentic-retrieval-for-amazon-bedrock-managed-knowledge-base/">Read the article ↗</a></aside>
 <section id="work"><small>01 / ASSOCIATE DATA &amp; ML ENGINEER · JAN 2025 – PRESENT</small><h2>Customer work at AWS</h2>
 <article><h3>Natural language to SQL</h3><div>I worked with a financial services team from discovery through production launch so users could query data in plain English. I cut query response time by more than half.</div></article>
@@ -31,10 +81,10 @@ section{padding:4% 0}article{display:grid;grid-template-columns:34% 1fr;gap:5%;p
 <article><h3>Travel planning agents</h3><div>I built a LangGraph proof of concept that routes flight and hotel requests to separate agents. Langfuse traces let me inspect which tools each agent called.</div></article>
 <article><h3>Software migration</h3><div>I reviewed a commerce team’s code and built a migration tool with Strands and Amazon Bedrock. I tested whether it produced consistent HTML reports across versions.</div></article>
 <article><h3>API lifecycle management</h3><div>I helped a telecom team define the problem, built a prototype and reported accuracy and cost estimates so the team could decide whether to deploy it.</div></article></section>
-<section id="projects"><small>02 / PUBLIC CODE</small><h2>Selected projects</h2><article><h3><a href="https://github.com/shraiyya/UCI-Capstone-Project-2024">Portfolio Builder ↗</a></h3><div>My team built a React and Node.js app that turns a résumé into a portfolio, checks for missing keywords and recommends jobs.</div></article>
-<article><h3><a href="https://github.com/shraiyya/Carify">Carify ↗</a></h3><div>I led a team of five building a web app to estimate maintenance costs and compare car models. We published our work in IRJET in 2022.</div></article>
-<article><h3><a href="https://github.com/shraiyya/Microsoft-Engage-2021">MentorHub ↗</a></h3><div>I built a mentorship app that pairs students with senior peers and gives mentors and administrators separate dashboards.</div></article>
-<article><h3><a href="https://github.com/shraiyya/CitiBridge_SpringBoot">CitiBridge ↗</a></h3><div>Our team built a sector-based recommendation app for Nifty 50 stocks with Spring Boot and Angular.</div></article>
+<section id="projects"><small>02 / PUBLIC CODE</small><h2>Selected projects</h2><article><h3><a href="https://github.com/shraiyya/UCI-Capstone-Project-2024">Portfolio Builder ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#baa5ff" stroke-width="1.4"><rect x="-47" y="-1" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-4" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-7" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-10" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-13" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-16" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-19" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-22" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-25" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-28" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-31" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-34" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-37" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-40" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-43" width="94" height="44" rx="6" transform="skewX(-32)"/></svg></span><div>My team built a React and Node.js app that turns a résumé into a portfolio, checks for missing keywords and recommends jobs.</div></article>
+<article><h3><a href="https://github.com/shraiyya/Carify">Carify ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#ceff60" stroke-width="1.4"><ellipse cx="-35" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-30" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-25" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-20" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-15" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-10" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-5" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="0" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="5" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="10" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="15" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="20" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="25" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="30" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="35" cy="0" rx="29" ry="51" transform="rotate(24)"/></svg></span><div>I led a team of five building a web app to estimate maintenance costs and compare car models. We published our work in IRJET in 2022.</div></article>
+<article><h3><a href="https://github.com/shraiyya/Microsoft-Engage-2021">MentorHub ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#ff9e74" stroke-width="1.4"><ellipse rx="60" ry="22" fill="none" transform="rotate(0)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(12)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(24)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(36)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(48)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(60)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(72)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(84)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(96)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(108)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(120)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(132)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(144)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(156)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(168)"/></svg></span><div>I built a mentorship app that pairs students with senior peers and gives mentors and administrators separate dashboards.</div></article>
+<article><h3><a href="https://github.com/shraiyya/CitiBridge_SpringBoot">CitiBridge ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#90e6ff" stroke-width="1.4"><rect x="-59" y="20" width="9" height="18" transform="skewY(-6)"/><rect x="-51" y="15" width="9" height="23" transform="skewY(-6)"/><rect x="-43" y="10" width="9" height="28" transform="skewY(-6)"/><rect x="-35" y="5" width="9" height="33" transform="skewY(-6)"/><rect x="-27" y="0" width="9" height="38" transform="skewY(-6)"/><rect x="-19" y="-5" width="9" height="43" transform="skewY(-6)"/><rect x="-11" y="-10" width="9" height="48" transform="skewY(-6)"/><rect x="-3" y="-15" width="9" height="53" transform="skewY(-6)"/><rect x="5" y="-20" width="9" height="58" transform="skewY(-6)"/><rect x="13" y="-25" width="9" height="63" transform="skewY(-6)"/><rect x="21" y="-30" width="9" height="68" transform="skewY(-6)"/><rect x="29" y="-35" width="9" height="73" transform="skewY(-6)"/><rect x="37" y="-40" width="9" height="78" transform="skewY(-6)"/><rect x="45" y="-45" width="9" height="83" transform="skewY(-6)"/><rect x="53" y="-50" width="9" height="88" transform="skewY(-6)"/></svg></span><div>Our team built a sector-based recommendation app for Nifty 50 stocks with Spring Boot and Angular.</div></article>
 <details><summary>Browse all 49 repositories, including forks and coursework</summary><div><a href="https://github.com/shraiyya/agentcore-samples">agentcore-samples</a>
 <a href="https://github.com/shraiyya/aicvscummins.github.io">aicvscummins.github.io</a>
 <a href="https://github.com/shraiyya/Algo-ScriptML">Algo-ScriptML</a>
@@ -92,4 +142,74 @@ section{padding:4% 0}article{display:grid;grid-template-columns:34% 1fr;gap:5%;p
 <article><h3>Research & writing</h3><div>I used CNNs and Markov models to study 3D genome organization and DeepSHAP to interpret predictions. I also co-authored papers on car maintenance costs and stock price prediction.</div></article>
 <article><h3>AWS certifications</h3><div>Solutions Architect, Data Engineer and Machine Learning Engineer at the Associate level, plus Machine Learning – Specialty.</div></article>
 <article><h3>Community</h3><div>I led the AI & Computer Vision Society website and represented the Society of Women Engineers. My hackathon work includes FairFood, a food waste project, and a win at the 2021 TechGig Geek Goddess Amex AI/ML Hackathon.</div></article></section></main>
-<footer><b>Shreya Pawaskar</b><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a><a href="https://github.com/shraiyya">GitHub ↗</a></footer></html>
+<footer><b>Shreya Pawaskar</b><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a><a href="https://github.com/shraiyya">GitHub ↗</a></footer>
+<dialog><form method="dialog"><button>Close ×</button></form><small>AWS / CUSTOMER WORK</small><h2></h2><p></p><a href="#work">See all engagements ↓</a></dialog>
+<script>
+const $=s=>document.querySelector(s), scene=$('.scene'),cube=$('#model'),modal=$('dialog')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let x=-24,y=-34,playing=!reduced,open=false,spread=0,drag,last=0
+const materials=[['#f6f4ff','#9694bf'],['#cec1ff','#7542f4'],['#515066','#171724'],['#eeffb0','#aff334']]
+const blocks=[]
+for(let i=0;i<27;i++){
+ const a=i%3-1,b=Math.floor(i/3)%3-1,c=Math.floor(i/9)-1
+ const block=document.createElement('div')
+ const type=[1,2,0,0,1,2,3,1,0,2,0,1,1,3,3,2,0,1,0,1,2,1,3,0,2,1,1][i]
+ block.className='block'
+ block.style.cssText='--a:'+materials[type][0]+';--b:'+materials[type][1]
+ block.dataset.index=i%6
+ for(const [j,r] of ['Y(0','Y(90','Y(180','Y(270','X(90','X(-90'].entries()){
+ const f=document.createElement('div')
+ f.className='face'
+ f.style.transform='rotate'+r+'deg) translateZ(7.98cqw)'
+ f.style.filter='brightness('+[1,.79,.9,.84,1.14,.72][j]+')'
+ if(type===3)f.textContent='✳'
+ else if(type===2){f.textContent=['↗','⌘','∿','✦','+','◎'][i%6];f.style.color='#d0bdff'}
+ block.append(f)
+ }
+ cube.append(block);blocks.push({block,a,b,c})
+}
+function render(){
+ cube.style.transform='rotateX('+x+'deg) rotateY('+y+'deg) scale3d('+Array(3).fill(1-spread*.2).join(',')+')'
+ const gap=16.9+spread*8
+ if(cube.dataset.gap==gap)return
+ cube.dataset.gap=gap
+ for(const {block,a,b,c} of blocks)block.style.transform='translate3d('+[a,b,c].map(v=>v*gap+'cqw').join(',')+')'
+}
+let frame
+function tick(t){
+ const dt=Math.min(40,t-last);last=t
+ if(playing&&!drag&&!modal.open)y+=dt*.009
+ spread+=((+open)-spread)*(reduced?1:.12)
+ render()
+ frame=playing&&!drag&&!modal.open||Math.abs(+open-spread)>.001?requestAnimationFrame(tick):0
+}
+function start(){if(!frame)frame=requestAnimationFrame(tick)}
+function pause(v){playing=!v;$('#motion').textContent=v?'Play':'Pause';start()}
+pause(!playing);render()
+$('#motion').onclick=()=>pause(playing)
+$('#spin').onclick=()=>{y+=45;render()}
+$('#explode').onclick=e=>{open=!open;e.target.textContent=open?'Reassemble':'Expand cube';start()}
+scene.onpointerdown=e=>{
+ drag={px:e.clientX,py:e.clientY,x,y,target:e.target.closest('.block')}
+ scene.setPointerCapture(e.pointerId)
+}
+scene.onpointermove=e=>{
+ if(!drag)return
+ y=drag.y+(e.clientX-drag.px)*.52
+ x=Math.max(-75,Math.min(75,drag.x-(e.clientY-drag.py)*.4))
+ render()
+}
+scene.onpointerup=e=>{
+ if(drag?.target&&Math.hypot(e.clientX-drag.px,e.clientY-drag.py)<6){
+ const row=document.querySelectorAll('#work article')[drag.target.dataset.index]
+ modal.querySelector('h2').textContent=row.firstChild.textContent
+ modal.querySelector('p').textContent=row.lastChild.textContent
+ modal.showModal()
+ }
+ drag=null;start()
+}
+scene.onpointercancel=()=>{drag=null;start()}
+modal.onclose=start
+modal.querySelector('a').onclick=()=>modal.close()
+document.querySelectorAll('#projects article').forEach(row=>row.onclick=e=>{if(!e.target.closest('a'))row.querySelector('a').click()})
+</script></html>
