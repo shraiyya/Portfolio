@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:auto;max-width:1160px;padding:0 5%;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-size:1.44rem;letter-spacing:-.05em}
+footer{border-top:1px solid var(--line);border-bottom:none}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding:38px 0}
+aside{display:grid;gap:17px}
+h1{font-size:clamp(2.35rem,4.2vw,3.9rem);font-weight:550;line-height:1.07;letter-spacing:-.055em}
+h1,p,h2{margin:0}
+button,select,textarea,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--accent);min-width:0}
+button,select,textarea,input[type=date]{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 13px}
+button,select,label{font-size:.94rem;font-weight:550}
+button:hover{filter:brightness(.91)}
+header button{background:var(--accent);color:var(--on);border:0}
+small,footer{font-size:.86rem;color:var(--muted)}
+.kicker{font-size:.8rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+input[type=range],select,textarea{width:100%;display:block;margin:8px 0 0}
+svg{display:block;width:100%}
+output{float:right;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;font-size:.93rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(max-width:760px){main{grid-template-columns:100%;gap:22px;padding:20px 0}header small{display:none}}
+</style><title>Pallu Studio · Bridal colour atelier</title>
+<style>:root{--bg:#fcf8f4;--ink:#471c2c;--accent:#8a2542;--on:white;--paper:white;--line:#e4d3cd;--muted:#805d60}
+h1,header b{font-family:Georgia,serif;font-weight:normal}#art{background:radial-gradient(#fff9ee,#f1ded4);border-radius:46% 46% 6px 6px}
+#colors label{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:9px 0}input[type=color]{border:0;background:none;width:54px;height:43px}code{margin-left:auto}#upload{border:1px dashed #b88483;padding:14px;text-align:center;border-radius:8px;cursor:pointer}#upload:focus-within{outline:2px solid}#file{position:absolute;opacity:0;width:1px}
+</style>
+<header><b>✧ Pallu Studio</b><small>Bridal colour atelier</small><button id="save">Save design</button></header>
+<main><div id="art"></div><aside><div class="kicker">Lehenga designer</div><h1>Find your colours</h1>
+<p>Turn a favourite photo into a bridal palette. Fine-tune each fabric, then save the illustration.</p>
+<label id="upload">＋ Choose an inspiration photo<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+<small role="status" id="note"></small>
+<label>Collection<select id="set"><option>Rose &amp; antique gold</option><option>Jade &amp; marigold</option><option>Peach &amp; pearl</option><option disabled>Custom palette</option></select></label>
+<div id="colors"></div><div class="row"><button id="swap">Swap fabrics</button><button id="reset">Reset colours</button></div>
+</aside></main><footer>Original illustration · SVG export <details><summary>How are colours chosen?</summary><p>Three RGB clusters are ranked by pixel count. The largest becomes the skirt. Background colours count too.</p></details></footer>
+<script>
+const el=id=>document.getElementById(id)
+function download(name,data,type='application/json'){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+// BEGIN MODEL
+function palette(samples){
+  if(!samples.length) throw Error('No visible pixels')
+  const dist=(a,b)=>a.reduce((sum,v,i)=>sum+(v-b[i])**2,0)
+  let centers=[samples[0]]
+  while(centers.length<3){
+    const scores=samples.map(p=>Math.min(...centers.map(c=>dist(p,c))))
+    centers.push(samples[scores.indexOf(Math.max(...scores))])
+  }
+  let groups
+  for(let n=0;n<12;n++){
+    groups=centers.map(()=>[])
+    for(const p of samples){
+      const scores=centers.map(c=>dist(p,c))
+      groups[scores.indexOf(Math.min(...scores))].push(p)
+    }
+    centers=groups.map((g,j)=>g.length?[0,1,2].map(i=>g.reduce((s,p)=>s+p[i],0)/g.length):centers[j])
+  }
+  return centers.map((c,i)=>({hex:'#'+c.map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),count:groups[i].length})).sort((a,b)=>b.count-a.count)
+}
+// END MODEL
+const collections=[['#921a39','#e58583','#f8cc7c'],['#14594f','#e69433','#ffe09d'],['#da786e','#f9c6ae','#fff4d6']]
+let shades,serial=0
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function draw(){
+ const [a,b,c]=shades
+ el('art').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 595" role="img" aria-label="Embroidered lehenga, blouse and dupatta">
+ <defs>
+ <pattern id="flower" patternUnits="userSpaceOnUse" width="36" height="42">
+ <g fill="${c}" transform="translate(18 18)">${repeat(8,i=>`<ellipse cy="-6" rx="1.8" ry="4" transform="rotate(${i*45})"/>`)}<circle r="2"/><path d="M0 10q9 9 0 11q-9-2 0-11"/></g><circle fill="${c}" r="3"/></pattern>
+ <pattern id="band" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 11L11 0 22 11 11 22Z" fill="none" stroke="${c}" stroke-width="2"/><circle cx="11" cy="11" r="4" fill="${c}"/></pattern>
+ <linearGradient id="fold"><stop stop-opacity=".22"/><stop offset=".45" stop-color="white" stop-opacity=".13"/><stop offset="1" stop-opacity=".12"/></linearGradient>
+ <path id="top" d="M212 81Q252 168 292 81L346 104 373 178 324 193 310 155 305 218Q252 235 198 218L192 155 178 193 129 178 156 104Z"/>
+ <path id="veil" d="M306 89Q373 120 367 257T460 499L392 534Q342 380 330 275T306 89"/>
+ </defs>
+ <g fill="none" stroke="#b99465"><circle cx="250" cy="260" r="220"/><circle cx="250" cy="260" r="213" stroke-dasharray="1 6" stroke-width="3"/><path d="M174 101L250 69 330 101M250 69V54a11 11 0 1 1 11-11" stroke-width="3"/></g>
+ <ellipse cx="250" cy="535" rx="205" ry="20" opacity=".09"/>
+ <use href="#top" fill="${a}"/><use href="#top" fill="url(#flower)" stroke="${c}" stroke-width="5"/>
+ <path d="M199 88Q250 195 305 88M134 166L181 181M322 181L369 166" fill="none" stroke="${c}" stroke-width="5"/>
+ ${repeat(12,i=>{
+ const x=194+i*9.5,y=53+i*33,z=510+32*Math.sin(Math.PI*i/12),w=510+32*Math.sin(Math.PI*(i+1)/12)
+ const d=`M${x} 247L${x+9.5} 247Q${x+27} 330 ${y+33} ${w}L${y} ${z}Q${x+17.5} 330 ${x} 247`
+ return `<path d="${d}" fill="${a}" stroke="${a}"/><path d="${d}" fill="url(#flower)"/><path d="${d}" fill="url(#fold)" stroke="${c}" stroke-opacity=".45"/>`
+ })}
+ <path d="M194 242Q250 254 308 242V264Q250 276 194 264Z M74 473Q250 524 428 473L447 510Q250 574 53 510Z" fill="url(#band)" stroke="${c}" stroke-width="4"/>
+ <use href="#veil" fill="${b}" opacity=".94"/><use href="#veil" fill="url(#flower)" stroke="${c}" stroke-width="5"/>
+ <path d="M318 100Q420 414 191 259L187 230Q380 356 306 88Z" fill="${b}" stroke="${c}" stroke-width="4"/>
+ <text x="250" y="578" font-family="Georgia" font-size="14" text-anchor="middle" fill="#542638">${shades.join('   ·   ')}</text></svg>`
+ shades.forEach((hex,i)=>{el('c'+i).value=hex;el('h'+i).textContent=hex})
+}
+el('colors').innerHTML=['Lehenga','Dupatta','Embroidery'].map((s,i)=>`<label><input type="color" id="c${i}">${s}<code id="h${i}"></code></label>`).join('')
+function apply(list,index=3,message='Custom colours'){
+ serial++
+ shades=[...list]
+ el('set').selectedIndex=index
+ el('note').textContent=message
+ draw()
+}
+el('colors').oninput=e=>{shades[+e.target.id[1]]=e.target.value;apply(shades)}
+el('set').onchange=()=>{const i=el('set').selectedIndex;apply(collections[i],i,'Photos stay on this device. Crop closely around the colours you want.')}
+el('swap').onclick=()=>apply([shades[1],shades[0],shades[2]])
+el('reset').onclick=()=>{el('set').selectedIndex=0;el('set').onchange()}
+el('reset').onclick()
+el('file').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ const id=++serial
+ try{
+  if(f.size>12000000||!['image/jpeg','image/png','image/webp'].includes(f.type))throw Error()
+  const img=await createImageBitmap(f)
+  if(id!==serial){img.close();return}
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=64
+  const ctx=canvas.getContext('2d')
+  ctx.drawImage(img,0,0,64,64);img.close()
+  const data=ctx.getImageData(0,0,64,64).data,pixels=[]
+  for(let i=0;i<data.length;i+=4)if(data[i+3]>128)pixels.push([...data.slice(i,i+3)])
+  const clusters=palette(pixels)
+  apply(clusters.map(x=>x.hex),3,'Photo colour shares · '+clusters.map(x=>Math.round(x.count/pixels.length*100)+'%').join(' / '))
+ }catch{if(id===serial)el('note').textContent='Choose a visible JPEG, PNG or WebP up to 12 MB.'}
+}
+el('save').onclick=()=>download('pallu.svg',el('art').innerHTML,'image/svg+xml')
+</script></html>
