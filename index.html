@@ -2,90 +2,79 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shreya Pawaskar · Forward Deployed Engineering</title>
 <meta name="description" content="Shreya Pawaskar builds and evaluates generative AI systems with enterprise customers at AWS. Explore her work, writing and projects.">
-<style>
-body{margin:auto;width:min(90%,1080px);background:#faf9f3;color:#172e29;font:17px/1.55 system-ui}
-nav,footer{display:flex;align-items:center;gap:clamp(12px,3vw,36px);padding:24px 0;font-size:15px}
-b{margin-right:auto}a{color:#006754;text-underline-offset:4px}a:hover{color:#a54116}
-header,section,footer{border-top:1px solid #a5b6ab}
-header{padding:8% 0;display:grid;grid-template-columns:58% 42%;align-items:center}
-svg{width:100%}small,summary{font:600 13px/1.5 monospace;letter-spacing:.07em;color:#006754}
-h1,h2{font:normal clamp(60px,9vw,117px)/.93 Georgia;letter-spacing:-.065em;margin:24px 0}
-p{max-width:52ch}header p{font-size:clamp(18px,1.6vw,22px);margin-bottom:32px}
-.cta{display:inline-block;background:#104d40;color:white;padding:12px 20px;border-radius:30px;text-decoration:none;margin-right:20px}.cta:hover{background:#006754;color:white}
-aside{background:#143c33;color:#fff;padding:5%;border-radius:14px;margin-bottom:6%}aside a,aside small{color:#cdf59b}
-h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.045em}aside h2{font-size:clamp(26px,4vw,45px);line-height:1.1;max-width:31ch}
-section{padding:4% 0}article{display:grid;grid-template-columns:34% 1fr;gap:5%;padding:23px 0;border-top:1px solid #d4dcd3}h3{margin:0;font-size:19px}summary{cursor:pointer;padding:18px 0}details div{columns:3;overflow-wrap:anywhere}details a{display:block;padding:5px 0;font-size:15px}
-@media(max-width:720px){header,article{display:block}svg{display:none}h3{margin-bottom:9px}details div{columns:1}nav{font-size:14px}header{padding:50px 0}small{letter-spacing:0}}
-
-:root{color-scheme:dark;--green:#ceff60;--lav:#baa5ff;--line:#31303c}
-html{scroll-behavior:smooth}
-body{width:min(90%,1240px);background:#0d0d12;color:#f5f4fc;font-family:Arial,sans-serif}
-nav{padding:17px 0}nav b{font:bold 21px Arial;letter-spacing:-1px}nav i{vertical-align:middle;font-size:32px}
-i,small,summary,a:hover{font-style:normal;color:var(--green)}
-a{color:inherit;text-decoration:none}article a,footer a,aside a{ text-decoration:underline}
-header,section,article,footer{border-color:var(--line)}
-header{grid-template-columns:49% 51%;padding:4% 0 6%;min-height:min(69vh,740px)}
-h1,h2{font:600 clamp(60px,7.9vw,110px)/.94 Arial;letter-spacing:-.075em}
-h1{margin:30px 0}h1 i{color:var(--green)}
-header p{color:#bcbac8;max-width:41ch;font-size:clamp(17px,1.5vw,21px)}
-strong{color:white;font-weight:500}
-.cta,.cta:hover{background:var(--green);color:#131313;font-weight:bold;font-size:16px;padding:15px 23px;transition:.25s}
-.cta:hover{transform:translateY(-4px);box-shadow:0 7px 26px #ceff6033}
-.stage{text-align:center;container-type:inline-size;font:12px monospace;color:#bbb8cd}
-.scene{height:87cqw;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(ellipse,#6954cf55,transparent 69%),radial-gradient(#ffffff21 .8px,transparent 1px) center/22px 22px;mask-image:radial-gradient(ellipse,black 60%,transparent 78%)}
-.scene:active{cursor:grabbing}
-#model,.block{width:0;height:0;transform-style:preserve-3d}
-.block{position:absolute}
-.face{position:absolute;width:16cqw;height:16cqw;left:-8cqw;top:-8cqw;display:grid;place-items:center;border-radius:1.9cqw;backface-visibility:hidden;background:linear-gradient(135deg,var(--a),var(--b) 70%,var(--a) 155%);box-shadow:inset 0 0 0 .21cqw #ffffff68,inset .55cqw .65cqw .95cqw #fff5,inset -.8cqw -.8cqw 1.3cqw #16113d66;font:bold 6cqw Arial;color:#170e3c}
-.face:before{content:"";position:absolute;inset:6%;border:1px solid #fff3;border-radius:13%}
-.block:hover .face{outline:2px solid white}
-.tools{display:flex;justify-content:center;gap:8px;margin:5px 0 14px}
-button{cursor:pointer;background:#1d1d28;border:1px solid #454453;padding:10px 16px;border-radius:30px;font:14px Arial;color:white}
-button:hover,button:focus-visible{color:#111;background:var(--lav)}
-aside{background:var(--lav);color:#181130;position:relative;overflow:hidden;border-radius:26px}
-aside small,aside a{color:inherit}aside h2{max-width:22ch;letter-spacing:-.045em}
-aside:after{content:"";position:absolute;right:-5%;top:8%;width:36%;aspect-ratio:1;background:repeating-radial-gradient(circle,#241648 0 2px,transparent 3px 10px);border-radius:50%;transform:skew(-14deg);pointer-events:none}
-h2{font-size:clamp(38px,5vw,72px);margin:28px 0 44px}
-section{padding:7% 0;counter-reset:item}
-article{counter-increment:item;transition:.25s;color:#c2c0cc;grid-template-columns:36% 1fr}
-article:hover{background:#191821;padding-inline:1%}
-h3{color:white;font-size:21px}h3:before{content:"0" counter(item);font:13px monospace;color:var(--lav);margin-right:16px}
-#projects article{cursor:pointer}#projects article:hover h3{color:var(--green)}
-dialog{background:#1c1928;color:white;padding:32px;border:1px solid #716690;border-radius:24px;width:min(75vw,460px)}
-dialog::backdrop{background:#080815bb;backdrop-filter:blur(8px)}dialog h2{font-size:38px;margin:22px 0}dialog button{float:right}
-@media(max-width:980px){aside:after{opacity:.12}header{min-height:0}}
-@media(max-width:720px){header{padding:36px 0}h1{font-size:15.6vw;margin:20px 0}header p{margin-bottom:20px}.stage{margin-top:12px}nav b{font-size:0}nav i{font-size:26px}small{font-size:11px}aside{padding:8%}aside h2{margin-bottom:20px}section{padding:42px 0}h3{font-size:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-#projects article{position:relative;padding:28px 22% 28px 0;align-items:center;min-height:96px;overflow:hidden}
-.art{position:absolute;right:1%;top:50%;width:18%;transform:translateY(-50%)}
-.art svg{display:block;width:100%;transition:transform .6s}
-article:hover .art svg{transform:scale(1.16) rotate(12deg)}
-@media(max-width:720px){#projects article{padding-right:0}#projects h3{padding-right:70px}.art{width:64px;top:30px}}
-@media(prefers-reduced-motion:reduce){article:hover .art svg{transform:none}}
-</style>
-<nav><b><i>✳</i> SP</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/shraiyya">GitHub ↗</a></nav>
-<main><header><div><small>● &nbsp; FORWARD DEPLOYED ENGINEERING</small>
-<h1>Shreya<br>Pawaskar<i>.</i></h1>
-<p>I build AI agents, search systems and evaluation tools with customers at the <strong>AWS Generative AI Innovation Center.</strong></p>
-<a class="cta" href="#work">Explore my work ↓</a><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a></div>
-<div class="stage">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="display.woff2">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="world.js"></script>
+<body id="top">
+<header>
+<nav>
+<a class="brand" href="#top" aria-label="Shreya Pawaskar home"><svg viewBox="0 0 52 38" width="48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 30L18 9l8 12 8-12 14 21M18 30l8-9 8 9"/><circle cx="26" cy="5" r="3.6" fill="#ff643e" stroke="none"/></svg></a>
+<a href="#work">Work</a><a href="#writing">Writing</a><a href="#highlights">Highlights</a><a href="#projects">Projects</a><a href="#about">About</a>
+<div class="settings">
+<button id="theme" aria-label="Night mode" title="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+<button id="motion" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></div>
+<a class="contact" href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a>
+</nav>
+<div class="hero">
+<div class="intro"><small><span class="dot"></span> FORWARD DEPLOYED ENGINEERING</small>
+<h1>Shreya <br>Pawaskar<em>.</em></h1>
+<p>I build AI systems with customers at <strong>AWS</strong>, from the first “could this work?” to the day people use it.</p>
+<div class="actions"><a class="cta" href="#work">Explore my work <span>↓</span></a><a href="https://github.com/shraiyya">GitHub ↗</a></div></div>
+<div id="world" role="group" aria-label="Interactive island map">
+<a class="pin" href="#work">AWS Lab</a>
+<a class="pin" href="#writing">Writing</a>
+<a class="pin" href="#highlights">Highlights</a>
+<div class="flight"><button id="prev" aria-label="Fly to previous stop">←</button>
+<a href="#work" id="destination" aria-live="polite">Fly the plane</a>
+<button id="next" aria-label="Fly to next stop">→</button></div>
+</div>
+</div>
+<div class="shore"><span><svg viewBox="0 0 24 24"><path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>San Francisco Bay Area</span><span class="hint">Pick an island or fly with the arrow keys</span></div>
+</header>
+<main>
+<section id="work"><small>01 &nbsp; / &nbsp; AWS LAB &nbsp; • &nbsp; JAN 2025 – PRESENT</small>
+<h2>In the field with customers</h2>
+<p class="lead">I’m an Associate Data &amp; ML Engineer at AWS. I work with customer teams to decide what to build, how to measure it and when it’s ready for production.</p>
+<div class="split"><div class="stage">
 <div class="scene" aria-hidden="true"><div id="model"></div></div>
-<div class="tools"><button id="spin" aria-label="Rotate cube">↻</button><button id="explode">Expand cube</button><button id="motion">Pause</button></div>
-<span>Drag to rotate · Tap a block for a case study</span></div></header>
-<aside><small>AWS MACHINE LEARNING BLOG / CO-AUTHOR</small><h2>Agentic retrieval for Amazon Bedrock Managed Knowledge Base</h2><p>What happens when one search can’t answer the whole question? We tested how well an agent can follow clues across documents.</p><a href="https://aws.amazon.com/blogs/machine-learning/agentic-retrieval-for-amazon-bedrock-managed-knowledge-base/">Read the article ↗</a></aside>
-<section id="work"><small>01 / ASSOCIATE DATA &amp; ML ENGINEER · JAN 2025 – PRESENT</small><h2>Customer work at AWS</h2>
-<article><h3>Natural language to SQL</h3><div>I worked with a financial services team from discovery through production launch so users could query data in plain English. I cut query response time by more than half.</div></article>
+<div class="tools"><button id="spin" aria-label="Rotate cube">↻</button><button id="explode">Expand cube</button><button id="cubeMotion">Pause</button></div>
+<span>Drag to rotate · Tap a block for a case study</span></div><div class="cases"><article><h3>Natural language to SQL</h3><div>I worked with a financial services team from discovery through production launch so users could query data in plain English. I cut query response time by more than half.</div></article>
 <article><h3>When to say “I don’t know”</h3><div>For a pharmaceutical team, I built a reference dataset and compared Amazon Kendra retrieval against a baseline. I added a guardrail for unsupported questions, reviewed security and estimated operating costs before handoff.</div></article>
 <article><h3>Prompt evaluation</h3><div>I compared nine prompt versions using an automated LLM judge and built a reusable Lambda function to index and retrieve documents in OpenSearch.</div></article>
 <article><h3>Travel planning agents</h3><div>I built a LangGraph proof of concept that routes flight and hotel requests to separate agents. Langfuse traces let me inspect which tools each agent called.</div></article>
 <article><h3>Software migration</h3><div>I reviewed a commerce team’s code and built a migration tool with Strands and Amazon Bedrock. I tested whether it produced consistent HTML reports across versions.</div></article>
-<article><h3>API lifecycle management</h3><div>I helped a telecom team define the problem, built a prototype and reported accuracy and cost estimates so the team could decide whether to deploy it.</div></article></section>
-<section id="projects"><small>02 / PUBLIC CODE</small><h2>Selected projects</h2><article><h3><a href="https://github.com/shraiyya/UCI-Capstone-Project-2024">Portfolio Builder ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#baa5ff" stroke-width="1.4"><rect x="-47" y="-1" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-4" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-7" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-10" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-13" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-16" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-19" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-22" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-25" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-28" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-31" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-34" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-37" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-40" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-43" width="94" height="44" rx="6" transform="skewX(-32)"/></svg></span><div>My team built a React and Node.js app that turns a résumé into a portfolio, checks for missing keywords and recommends jobs.</div></article>
+<article><h3>API lifecycle management</h3><div>I helped a telecom team define the problem, built a prototype and reported accuracy and cost estimates so the team could decide whether to deploy it.</div></article></div></div></section>
+<section id="writing"><small>02 &nbsp; / &nbsp; AWS MACHINE LEARNING BLOG</small><h2>Follow the evidence</h2>
+<p class="lead">I co-wrote two guides about what happens when an AI assistant needs more than one search to answer a question.</p>
+<div class="books">
+<a href="https://aws.amazon.com/blogs/machine-learning/query-claims-in-natural-language-with-amazon-bedrock-knowledge-bases/">
+<small>30 SEP 2026 &nbsp; / &nbsp; WITH ABHISHEK SHARMA</small>
+<h3>Query claims in natural language with Amazon Bedrock Knowledge Bases</h3>
+<p>What if a later note reverses a payment? We built an assistant that traces answers back to the right documents in a synthetic claim file.</p>
+<strong>Read on AWS ↗</strong></a>
+<a href="https://aws.amazon.com/blogs/machine-learning/agentic-retrieval-for-amazon-bedrock-managed-knowledge-base/">
+<small>23 JUL 2026 &nbsp; / &nbsp; WITH OMAR ELKHARBOTLY &amp; SAILIK SENGUPTA</small>
+<h3>Agentic retrieval for Amazon Bedrock Managed Knowledge Base</h3>
+<p>When does an agent need another search? We compared single searches with iterative retrieval and showed how to inspect the agent’s decisions.</p>
+<strong>Read on AWS ↗</strong></a></div>
+<div class="example"><div><small>TRY IT &nbsp; / &nbsp; FICTIONAL CLAIM</small><h3>Did the payment go through?</h3>
+<p id="answer" aria-live="polite">The invoice says $420 was issued. Would you tell the customer they’ve been paid?</p>
+<button id="evidence">Find the next record →</button></div>
+<ol><li><b>01</b> Invoice · $420 issued</li><li hidden><b>02</b> Bank note · Transfer reversed</li><li hidden><b>03</b> Ledger · Reissued and settled</li></ol></div></section>
+<section id="highlights"><small>03 &nbsp; / &nbsp; HIGHLIGHTS</small><h2>From competing to judging</h2>
+<p class="lead">I won my first solo data science hackathon in 2021. Three years later, I was on the other side of the table at UCLA.</p>
+<div class="moments"><a href="https://www.linkedin.com/posts/shreya-pawaskar_aws-awsreinvent-reinvent2026-ugcPost-7535424843568046080-pQar/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 35h28v-5l-9-4-5-12-5 12-9 4ZM24 14V5m0 0 11 4-11 3"/><path d="M16 38h16M8 42h32"/></svg><time>2026</time><h3>AWS re:Invent</h3><span>I helped run AWS Jam sessions, working alongside builders as they tackled hands-on cloud challenges.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/posts/shreya-pawaskar_generativeai-aiagents-texttosql-ugcPost-7503134364298268673-92yi/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="24" rx="3"/><path d="M14 24l7-6 6 5 7-8M24 34v6m-9 0h18"/></svg><time>2026</time><h3>Analyticon AMER</h3><span>I co-led a 90-minute workshop in Seattle for about 180 participants, including remote attendees. We built a Text-to-SQL evaluation pipeline that catches regressions before release.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/feed/update/urn:li:activity:7233494226875916288/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 5 11 12 2-9 9 2 13-10-6-11 6 2-13-9-9 13-2Z"/></svg><time>2024</time><h3>Top 100 Interns</h3><span>WayUp and Yello named me one of their Top 100 Interns of 2024 for my summer at AWS Professional Services.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/posts/shreya-pawaskar_lahacks-lahacks-hackathon-share-7188015793073225728-HV-R/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><path d="m11 20 13-13 10 10-13 13zM21 11l10 10m-16-5 10 10m3-3 13 13M7 40h21M10 36h14"/></svg><time>2024</time><h3>LA Hacks judge</h3><span>As a UC Irvine grad student, I judged projects at UCLA’s LA Hacks, where more than 1,000 participants built prototypes, including generative AI applications.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/in/shreya-pawaskar/details/honors/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="12"/><circle cx="24" cy="19" r="7"/><path d="m17 29-3 13 10-5 10 5-3-13"/></svg><time>2022</time><h3>ET Campus Stars</h3><span>The Economic Times selected me as one of 91 engineering students from more than 52,000 participants. A year earlier, I was an ET Campus Coding Star.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/posts/shreya-pawaskar_hackathon2021-techgig-americanexpress-share-6868067469689417728-FpzA/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 9h20v8q0 13-10 13T14 17ZM14 13H7q0 11 9 11m18-11h7q0 11-9 11m-8 6v8M15 40h18"/></svg><time>2021</time><h3>TechGig Geek Goddess · First place</h3><span>I competed solo and won the Amex AI/ML Hackathon. Over three rounds, I tackled a classification problem using bank marketing data.</span><b>↗</b></a>
+<a href="https://www.linkedin.com/posts/shreya-pawaskar_spotle-ai-share-6741256804560334848-TuAT/"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V23Q24 7 41 7q0 16-17 16ZM24 32Q7 32 7 15q17 0 17 17ZM14 42h20"/></svg><time>2020</time><h3>Spotle AI-thon · First place</h3><span>My team won the business plan competition with FairFood, a proposal to reduce food waste and address hunger.</span><b>↗</b></a>
+</div><a class="textlink" href="https://github.com/shraiyya/Techgig-AIML-Hackathon-2021">Open my winning TechGig project ↗</a></section><section id="projects"><small>04 &nbsp; / &nbsp; PUBLIC CODE</small><h2>Selected projects</h2><article><h3><a href="https://github.com/shraiyya/UCI-Capstone-Project-2024">Portfolio Builder ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#baa5ff" stroke-width="1.4"><rect x="-47" y="-1" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-4" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-7" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-10" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-13" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-16" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-19" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-22" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-25" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-28" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-31" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-34" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-37" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-40" width="94" height="44" rx="6" transform="skewX(-32)"/><rect x="-47" y="-43" width="94" height="44" rx="6" transform="skewX(-32)"/></svg></span><div>My team built a React and Node.js app that turns a résumé into a portfolio, checks for missing keywords and recommends jobs.</div></article>
 <article><h3><a href="https://github.com/shraiyya/Carify">Carify ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#ceff60" stroke-width="1.4"><ellipse cx="-35" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-30" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-25" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-20" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-15" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-10" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="-5" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="0" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="5" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="10" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="15" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="20" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="25" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="30" cy="0" rx="29" ry="51" transform="rotate(24)"/><ellipse cx="35" cy="0" rx="29" ry="51" transform="rotate(24)"/></svg></span><div>I led a team of five building a web app to estimate maintenance costs and compare car models. We published our work in IRJET in 2022.</div></article>
 <article><h3><a href="https://github.com/shraiyya/Microsoft-Engage-2021">MentorHub ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#ff9e74" stroke-width="1.4"><ellipse rx="60" ry="22" fill="none" transform="rotate(0)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(12)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(24)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(36)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(48)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(60)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(72)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(84)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(96)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(108)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(120)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(132)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(144)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(156)"/><ellipse rx="60" ry="22" fill="none" transform="rotate(168)"/></svg></span><div>I built a mentorship app that pairs students with senior peers and gives mentors and administrators separate dashboards.</div></article>
 <article><h3><a href="https://github.com/shraiyya/CitiBridge_SpringBoot">CitiBridge ↗</a></h3><span class="art" aria-hidden="true"><svg viewBox="-100 -72 200 144" fill="#121119" stroke="#90e6ff" stroke-width="1.4"><rect x="-59" y="20" width="9" height="18" transform="skewY(-6)"/><rect x="-51" y="15" width="9" height="23" transform="skewY(-6)"/><rect x="-43" y="10" width="9" height="28" transform="skewY(-6)"/><rect x="-35" y="5" width="9" height="33" transform="skewY(-6)"/><rect x="-27" y="0" width="9" height="38" transform="skewY(-6)"/><rect x="-19" y="-5" width="9" height="43" transform="skewY(-6)"/><rect x="-11" y="-10" width="9" height="48" transform="skewY(-6)"/><rect x="-3" y="-15" width="9" height="53" transform="skewY(-6)"/><rect x="5" y="-20" width="9" height="58" transform="skewY(-6)"/><rect x="13" y="-25" width="9" height="63" transform="skewY(-6)"/><rect x="21" y="-30" width="9" height="68" transform="skewY(-6)"/><rect x="29" y="-35" width="9" height="73" transform="skewY(-6)"/><rect x="37" y="-40" width="9" height="78" transform="skewY(-6)"/><rect x="45" y="-45" width="9" height="83" transform="skewY(-6)"/><rect x="53" y="-50" width="9" height="88" transform="skewY(-6)"/></svg></span><div>Our team built a sector-based recommendation app for Nifty 50 stocks with Spring Boot and Angular.</div></article>
-<details><summary>Browse all 49 repositories, including forks and coursework</summary><div><a href="https://github.com/shraiyya/agentcore-samples">agentcore-samples</a>
+<details><summary>All 49 public repositories, including forks and coursework</summary><input type="search" placeholder="Filter repositories by name" aria-label="Filter repositories"><output aria-live="polite"></output><div><a href="https://github.com/shraiyya/agentcore-samples">agentcore-samples</a>
 <a href="https://github.com/shraiyya/aicvscummins.github.io">aicvscummins.github.io</a>
 <a href="https://github.com/shraiyya/Algo-ScriptML">Algo-ScriptML</a>
 <a href="https://github.com/shraiyya/Algo-Tree">Algo-Tree</a>
@@ -134,15 +123,28 @@ article:hover .art svg{transform:scale(1.16) rotate(12deg)}
 <a href="https://github.com/shraiyya/UCI-CS261P">UCI-CS261P</a>
 <a href="https://github.com/shraiyya/UCI-CS273P">UCI-CS273P</a>
 <a href="https://github.com/shraiyya/UCI-CS275P">UCI-CS275P</a></div></details></section>
-<section id="about"><small>03 / BACKGROUND</small><h2>Before the Innovation Center</h2>
-<article><h3>AWS Professional Services</h3><div>As a Cloud Consultant Intern in 2024, I built a contract review assistant with Claude on Amazon Bedrock, React and Amplify. It identified named entities and suggested alternative clauses.</div></article>
-<article><h3>Citi</h3><div>I helped migrate banking software to microservices as an intern in 2021. I returned as a Technology Analyst in 2022–23 to build Java and Spring applications for Treasury and Trade Solutions.</div></article>
-<article><h3>Cloud Counselage</h3><div>As a data science intern, I built a classifier to predict internship eligibility.</div></article>
-<article><h3>Education</h3><div>Master of Computer Science, UC Irvine (2024), where I also taught as a teaching assistant. B.Tech in Computer Engineering, Cummins College of Engineering for Women (2022).</div></article>
-<article><h3>Research & writing</h3><div>I used CNNs and Markov models to study 3D genome organization and DeepSHAP to interpret predictions. I also co-authored papers on car maintenance costs and stock price prediction.</div></article>
-<article><h3>AWS certifications</h3><div>Solutions Architect, Data Engineer and Machine Learning Engineer at the Associate level, plus Machine Learning – Specialty.</div></article>
-<article><h3>Community</h3><div>I led the AI & Computer Vision Society website and represented the Society of Women Engineers. My hackathon work includes FairFood, a food waste project, and a win at the 2021 TechGig Geek Goddess Amex AI/ML Hackathon.</div></article></section></main>
-<footer><b>Shreya Pawaskar</b><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a><a href="https://github.com/shraiyya">GitHub ↗</a></footer>
+<section id="about"><small>05 &nbsp; / &nbsp; ABOUT ME</small><h2>My route into AI</h2>
+<p class="lead">I started with stock data and web pages in Pune. These days I work on enterprise AI in the Bay Area. On weekends you’ll find me on a trail or trying a new restaurant.</p><article><time>2025 – now</time><h3>AWS · Associate Data &amp; ML Engineer</h3><div>I work in forward deployed engineering at AWS Professional Services and the Generative AI Innovation Center, building generative AI systems with enterprise teams across banking, healthcare, insurance, commerce and telecom.</div></article>
+<article><time>2024</time><h3>AWS · Professional Services intern</h3><div>I built a contract review assistant with Claude and Titan embeddings on Amazon Bedrock. I used React and Amplify to help reviewers spot named entities and compare alternative clauses.</div></article>
+<article><time>2023 – 24</time><h3>UC Irvine · Master of Computer Science</h3><div>I graduated with a 4.0 GPA and taught two courses as a TA, Systems Engineering and Technical Communication and Introduction to Management Information Systems.</div></article>
+<article><time>2022 – 23</time><h3>Citi · Technology Analyst</h3><div>I developed and tested payment applications for corporate banking clients on the Treasury and Trade Solutions team using Java, Spring and JUnit.</div></article>
+<article><time>2021 – 22</time><h3>IISER Pune · Project researcher</h3><div>I used Markov models and convolutional neural networks to study interactions between genome regions, then applied DeepSHAP to interpret predictions.</div></article>
+<article><time>2021</time><h3>Microsoft Engage &amp; Citi Bridge</h3><div>I built MentorHub in Django during Microsoft Engage and led a five-person team building a Nifty 50 stock recommendation app in the Citi Bridge program.</div></article>
+<article><time>2021</time><h3>Citi · Summer Analyst intern</h3><div>I helped split a banking application into microservices and improved the release process with Maven, OpenShift, Docker and Jenkins.</div></article>
+<article><time>2021</time><h3>Widhya · Data science intern</h3><div>I joined Widhya’s winter data science program from January to February.</div></article>
+<article><time>2020</time><h3>Cloud Counselage · Data science intern</h3><div>I built visualizations and a model to assess internship eligibility, reaching 95% accuracy on the classification task.</div></article>
+<article><time>2020</time><h3>Startup201 · Web development intern</h3><div>I worked on web pages with HTML5 during a two-month internship.</div></article>
+<article><time>2020</time><h3>Career Launcher · Machine learning intern</h3><div>I studied trading volumes and price movements in Hindustan Unilever stock using Python, pandas and scikit-learn.</div></article>
+<article><time>2018 – 22</time><h3>Cummins College of Engineering for Women</h3><div>I earned a B.Tech in Computer Engineering, led website work for the AI &amp; Computer Vision Society and volunteered in STEM outreach with the Society of Women Engineers.</div></article>
+<div class="notes"><div><h3>Certifications</h3>
+<p>AWS Certified Generative AI Developer – Professional, Machine Learning – Specialty, and Associate certifications in architecture, data engineering and machine learning. I also earned the AI Practitioner and Cloud Practitioner credentials.</p>
+<a href="https://www.linkedin.com/in/shreya-pawaskar/details/certifications/">View credentials ↗</a></div>
+<div><h3>Other publications</h3>
+<a href="https://www.researchgate.net/publication/387722896_Generative_Models_For_Fashion_Design_and_Innovation">Generative Models for Fashion Design and Innovation ↗</a>
+<a href="https://www.irjet.net/archives/V9/i9/IRJET-V9I962.pdf">Carify · Predicting car maintenance costs ↗</a>
+<a href="https://doi.org/10.22214/ijraset.2022.39891">Stock price prediction using machine learning ↗</a></div></div>
+<p>Outside engineering, I contributed to Google Crowdsource in Marathi and led content for Bhumi’s animal welfare team, where I taught volunteers how to make reflective collars for street dogs.</p></section></main>
+<footer><a href="#top">Back to the islands ↑</a><a href="https://www.linkedin.com/in/shreya-pawaskar/">LinkedIn ↗</a><a href="https://github.com/shraiyya">GitHub ↗</a></footer>
 <dialog><form method="dialog"><button>Close ×</button></form><small>AWS / CUSTOMER WORK</small><h2></h2><p></p><a href="#work">See all engagements ↓</a></dialog>
 <script>
 const $=s=>document.querySelector(s), scene=$('.scene'),cube=$('#model'),modal=$('dialog')
@@ -175,18 +177,19 @@ function render(){
  cube.dataset.gap=gap
  for(const {block,a,b,c} of blocks)block.style.transform='translate3d('+[a,b,c].map(v=>v*gap+'cqw').join(',')+')'
 }
-let frame
+let inView=false,frame
+new IntersectionObserver(([v])=>{inView=v.isIntersecting;if(inView)start()}).observe(scene)
 function tick(t){
  const dt=Math.min(40,t-last);last=t
  if(playing&&!drag&&!modal.open)y+=dt*.009
  spread+=((+open)-spread)*(reduced?1:.12)
  render()
- frame=playing&&!drag&&!modal.open||Math.abs(+open-spread)>.001?requestAnimationFrame(tick):0
+ frame=inView&&playing&&!drag&&!modal.open||Math.abs(+open-spread)>.001?requestAnimationFrame(tick):0
 }
 function start(){if(!frame)frame=requestAnimationFrame(tick)}
-function pause(v){playing=!v;$('#motion').textContent=v?'Play':'Pause';start()}
+function pause(v){playing=!v;$('#cubeMotion').textContent=v?'Play':'Pause';start()}
 pause(!playing);render()
-$('#motion').onclick=()=>pause(playing)
+$('#cubeMotion').onclick=()=>pause(playing)
 $('#spin').onclick=()=>{y+=45;render()}
 $('#explode').onclick=e=>{open=!open;e.target.textContent=open?'Reassemble':'Expand cube';start()}
 scene.onpointerdown=e=>{
@@ -212,4 +215,22 @@ scene.onpointercancel=()=>{drag=null;start()}
 modal.onclose=start
 modal.querySelector('a').onclick=()=>modal.close()
 document.querySelectorAll('#projects article').forEach(row=>row.onclick=e=>{if(!e.target.closest('a'))row.querySelector('a').click()})
-</script></html>
+window.addEventListener('motionchange',e=>pause(e.detail))
+const links=[...document.querySelectorAll('details a')]
+$('input').oninput=e=>{
+ let count=0
+ for(const a of links){
+  a.hidden=!a.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim())
+  if(!a.hidden)count++
+ }
+ $('output').textContent=count+' matching repositories'
+}
+let step=0
+const question=$('#answer').textContent
+$('#evidence').onclick=e=>{
+ step=(step+1)%3
+ document.querySelectorAll('.example li').forEach((li,i)=>li.hidden=i>step)
+ $('#answer').textContent=[question,'The bank reversed the transfer. The invoice alone gave us the wrong answer. Is there another payment?', 'Yes. The replacement payment settled. It took three records to distinguish an issued payment from a completed one.'][step]
+ e.currentTarget.textContent=step===2?'Start again ↺':'Find the next record →'
+}
+</script></body></html>
