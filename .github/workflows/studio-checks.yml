@@ -1,0 +1,25 @@
+name: Test interactive projects
+on:
+  push:
+    paths:
+      - 'studio/**'
+      - '.github/workflows/studio-checks.yml'
+  pull_request:
+    paths:
+      - 'studio/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node studio/pallu/test.cjs
+      - run: node studio/windowhour/test.cjs
+      - run: node studio/retrylab/test.cjs
