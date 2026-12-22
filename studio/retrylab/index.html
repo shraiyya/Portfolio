@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:auto;max-width:1160px;padding:0 5%;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line)}
+header b{font-size:1.44rem;letter-spacing:-.05em}
+footer{border-top:1px solid var(--line);border-bottom:none}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center;padding:38px 0}
+aside{display:grid;gap:17px}
+h1{font-size:clamp(2.35rem,4.2vw,3.9rem);font-weight:550;line-height:1.07;letter-spacing:-.055em}
+h1,p,h2{margin:0}
+button,select,textarea,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--accent);min-width:0}
+button,select,textarea,input[type=date]{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 13px}
+button,select,label{font-size:.94rem;font-weight:550}
+button:hover{filter:brightness(.91)}
+header button{background:var(--accent);color:var(--on);border:0}
+small,footer{font-size:.86rem;color:var(--muted)}
+.kicker{font-size:.8rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+input[type=range],select,textarea{width:100%;display:block;margin:8px 0 0}
+svg{display:block;width:100%}
+output{float:right;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;font-size:.93rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(max-width:760px){main{grid-template-columns:100%;gap:22px;padding:20px 0}header small{display:none}}
+</style><title>Retry Lab · Agent trace simulator</title>
+<style>
+:root{--bg:#0e141b;--ink:#f3f5fa;--accent:#a5f6c4;--on:#10221a;--line:#34404d;--paper:#19222d;--muted:#a6b4c5}
+header span,.good{color:var(--accent)}.bad{color:#ffac94}h1{font-size:clamp(2rem,4vw,3.5rem);margin:12px 0 0}main{align-items:start;gap:20px}section,aside{padding:20px;min-width:0}#runs{display:grid;gap:18px}.metrics{font:1rem monospace;margin:12px 0}.track{height:44px;background:repeating-linear-gradient(90deg,#10171f,#10171f calc(10% - 1px),#263341 calc(10% - 1px),#263341 10%);position:relative;margin:8px 0}.track i{position:absolute;top:6px;height:32px;border-radius:4px;border:1px solid #131c27;background:var(--accent)}.track i.fail{background:#fc9678}output{font-family:monospace;color:var(--accent)}textarea{background:#0e141b;color:white;height:230px;margin:12px 0;font:14px/1.6 monospace;cursor:text}#events{margin-top:20px}td,th{padding:9px 4px;border-top:1px solid var(--line);text-align:left;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:12px}#insight{padding:16px;background:#263440;border-radius:8px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+@media(max-width:760px){section,aside{padding:12px}td,th{font-size:.79rem}}
+</style>
+<header><b><span>↻</span> Retry Lab</b><small>Offline trace simulator</small><button id="save">Export report</button></header>
+<div class="kicker" style="margin-top:32px">Agent reliability</div><h1>Is another retry worth it?</h1>
+<main><div style="min-width:0"><section id="runs" class="box"><div id="base"></div><hr><div id="trial"></div><small id="legend"></small><p id="insight" aria-live="polite"></p></section>
+<section class="box" id="events"><h2>Policy attempts</h2><table><thead><tr><th>Tool</th><th>Start</th><th>Duration</th><th>Cost</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></section></div>
+<aside class="box"><h2>Replay settings</h2>
+<label>Example trace<select id="sample"><option>Claims assistant</option><option>Travel planner</option><option>Support triage</option><option disabled>Custom trace</option></select></label>
+<label>Retries per tool <output id="r"></output><input aria-label="Retries" id="retries" type="range" value="1" min="0" max="9"></label>
+<label>Deadline <output id="d"></output><input aria-label="Deadline" id="deadline" type="range" min="250" max="30000" value="6000" step="250"></label>
+<label>Cost limit <output id="b"></output><input aria-label="Cost limit" id="budget" type="range" min="0" max="500" value="50"></label>
+<label>Initial backoff <output id="w"></output><input aria-label="Backoff" id="backoff" type="range" min="0" max="1000" value="100" step="50"></label>
+<button id="reset">Reset policy</button><details><summary>Edit or paste JSON</summary><p>Each attempt contains duration in ms, cost in whole US cents and a success flag. Use redacted data.</p><textarea id="json" aria-label="Trace JSON" spellcheck="false"></textarea><button id="apply">Apply trace</button><p role="status" class="bad" id="error"></p></details>
+<details><summary>How replay works</summary><p>Steps run in sequence. The baseline tries all recorded failures until success, with no wait. Policy replay doubles wait times and checks known costs and durations before each attempt. Outcomes stay fixed. This offline comparison cannot predict new attempts.</p></details></aside></main>
+<footer>Synthetic examples · No API calls or uploads <span>Times in milliseconds · Costs in USD</span></footer>
+<script>
+const el=id=>document.getElementById(id)
+function download(name,data,type='application/json'){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+// BEGIN MODEL
+function validate(trace){
+ if(!Array.isArray(trace)||!trace.length||trace.length>50)throw Error('Use an array of 1–50 steps.')
+ trace.forEach((step,i)=>{
+  const fail=()=>{throw Error('Check step '+(i+1)+'. Use a name and 1–10 [ms, cents, success] attempts.')}
+  if(!step||typeof step.name!=='string'||!step.name.trim()||step.name.length>60||!Array.isArray(step.attempts)||!step.attempts.length||step.attempts.length>10)fail()
+  for(const a of step.attempts){
+   if(!Array.isArray(a)||a.length!==3||!a.slice(0,2).every(n=>Number.isInteger(n)&&n>=0&&n<=1000000)||typeof a[2]!=='boolean')fail()
+  }
+ })
+ return trace
+}
+function replay(trace,{retries=9,deadline=Infinity,budget=Infinity,backoff=0}={}){
+ validate(trace)
+ const events=[]
+ let ms=0,cents=0
+ const finish=(reason,step=null)=>({ms,cents,reason,step,events})
+ for(const {name,attempts} of trace){
+  for(let i=0;i<attempts.length;i++){
+   if(i>retries)return finish('Retry limit',name)
+   const [duration,cost,ok]=attempts[i]
+   const wait=i?backoff*2**(i-1):0
+   if(cents+cost>budget)return finish('Cost limit',name)
+   if(ms+wait+duration>deadline)return finish('Deadline',name)
+   events.push({name,attempt:i+1,start:ms+wait,duration,cost,ok})
+   cents+=cost
+   ms+=wait+duration
+   if(ok)break
+   if(i===attempts.length-1)return finish('No more evidence',name)
+  }
+ }
+ return finish('Completed')
+}
+const samples=[
+ [['Parse claim',[420,3,true]],['Search policy',[820,5,false],[700,5,false],[980,5,true]],['Draft reply',[1250,14,true]]],
+ [['Search fares',[1100,7,true]],['Check hotel',[500,3,false],[1250,8,true]],['Plan trip',[2800,38,true]]],
+ [['Route ticket',[300,2,true]],['Lookup case',[975,4,false],[540,3,false]]]
+].map(steps=>steps.map(([name,...attempts])=>({name,attempts})))
+// END MODEL
+const dollars=c=>'$'+(c/100).toFixed(2)
+let trace,report
+function render(){
+ const policy=Object.fromEntries(['retries','deadline','budget','backoff'].map(k=>[k,+el(k).value]))
+ el('r').textContent=policy.retries
+ el('d').textContent=policy.deadline+' ms'
+ el('b').textContent=dollars(policy.budget)
+ el('w').textContent=policy.backoff+' ms'
+ const baseline=replay(trace),trial=replay(trace,policy)
+ report={trace,policy,baseline,trial}
+ const end=Math.max(1,baseline.ms,trial.ms)
+ function chart(id,title,run){
+  el(id).innerHTML=`<div class="row"><h2>${title}</h2><b class="${run.reason==='Completed'?'good':'bad'}">${run.reason}</b></div>
+  <div class="metrics">${run.ms} ms · ${dollars(run.cents)} · ${run.events.length} calls</div>
+  <div class="track">${run.events.map(e=>`<i class="${e.ok?'':'fail'}" style="left:${e.start/end*100}%;width:${e.duration/end*100}%"></i>`).join('')}</div>`
+ }
+ chart('base','Baseline',baseline)
+ chart('trial','Your policy',trial)
+ el('legend').textContent='0 – '+end+' ms · Mint = success · Coral = failure · Gaps = wait or unused time'
+ el('insight').textContent=trial.reason==='Completed'?'All steps completed. Backoff added '+(trial.ms-baseline.ms)+' ms to the baseline.':('Stopped at '+trial.step+'. '+({'Retry limit':'Increase retries to test the next recorded attempt.','No more evidence':'The trace ends in failure. More retries have no recorded outcome.','Deadline':'Try more time or a shorter wait.','Cost limit':'The next attempt would exceed the cost limit.'})[trial.reason])
+ el('rows').replaceChildren()
+ for(const e of trial.events){
+  const row=el('rows').insertRow()
+  for(const v of [e.name+' #'+e.attempt,e.start,e.duration,dollars(e.cost),e.ok?'Pass':'Fail'])row.insertCell().textContent=v
+  row.lastChild.className=e.ok?'good':'bad'
+ }
+ if(!trial.events.length)el('rows').insertRow().insertCell().textContent='No calls'
+}
+el('sample').onchange=()=>{
+ trace=samples[el('sample').selectedIndex]
+ el('json').value=JSON.stringify(trace,null,2)
+ el('error').textContent=''
+ render()
+}
+el('apply').onclick=()=>{
+ try{
+  const raw=el('json').value
+  if(raw.length>100000)throw Error('Limit input to 100,000 characters.')
+  trace=validate(JSON.parse(raw)).map(({name,attempts})=>({name,attempts}))
+  el('sample').selectedIndex=3
+  el('error').textContent=''
+  render()
+ }catch(e){el('error').textContent=e instanceof SyntaxError?'Invalid JSON. Check commas and brackets.':e.message}
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=render)
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);render()}
+el('save').onclick=()=>download('retry-report.json',JSON.stringify(report,null,2))
+el('sample').onchange()
+</script></html>
