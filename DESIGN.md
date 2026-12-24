@@ -1,0 +1,2 @@
+# Shreya’s bay
+A miniature coastal world with an amber plane that travels between three destinations. Soft blue water, pale sky, evergreen type, warm tangerine paint and a cream reading surface. A flight map introduces the work. A continuous illustrated journal below it keeps links accessible on phones, with motion disabled and without WebGL. Bricolage Grotesque for headlines and DM Sans for reading.
