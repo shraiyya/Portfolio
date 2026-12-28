@@ -4,15 +4,15 @@
 
 The portfolio connects my work as an AI/ML Consultant at AWS with interactive engineering projects. It includes both AWS Machine Learning Blog articles and a fictional claims example.
 
-## Try the review build
+## Run locally
 
-From this branch, run `python3 -m http.server 8080`. Open `http://localhost:8080/#projects` and expand MentorHub, Carify, or Portfolio Builder. Each demo opens inline and as a full page. Demo snapshots run on browser code and require no accounts, API keys, or employer access.
+From the repository root, run `python3 -m http.server 8080`. Open `http://localhost:8080/#projects` and expand MentorHub, Carify, or Portfolio Builder. Each demo opens inline and as a full page. Demo snapshots run on browser code and require no accounts, API keys, or employer access.
 
 - **MentorHub** matches a fictional student with mentors and supports session planning and follow-up.
 - **Carify** compares estimated five-year ownership costs using EPA efficiency records and buyer assumptions.
 - **Portfolio Builder** compares pasted resume evidence with a job posting and exports a portfolio after review.
 
-The project case studies link to the original repositories and review branches. They identify the original contributors and explain the 2026 AI-assisted changes. The source projects contain their evaluated fixtures and product documentation.
+The project case studies link to the original repositories. They identify the original contributors and explain the 2026 AI-assisted changes. The source projects contain their evaluated fixtures and product documentation.
 
 ## Architecture
 
@@ -30,4 +30,10 @@ Run `python3 scripts/check_site.py` to check local links, asset paths, inline Ja
 
 ## Deployment
 
-The review build can run locally from the branch. The public project site deploys from the default branch through GitHub Pages after approval.
+The public portfolio is hosted on GitHub Pages. The default branch contains the deployed static assets. GitHub Actions validates the build and local links on pushes and pull requests.
+
+## Interactive navigation
+
+Use the left and right arrow keys to fly between landmarks, or select a landmark directly. The page navigation also reaches every content section.
+
+The site includes day and night views, a pause control, and responsive layouts. Content remains available without WebGL.

@@ -35,7 +35,7 @@ const contains = (line, term) => new RegExp('(?:^|[^a-z0-9])'+escapeRegExp(term)
 const clean = text => String(text ?? '').slice(0, limit);
 const trimBullet = line => line.trim().replace(/^[-*•]\s*/, '').trim();
 const linesOf = text => clean(text).split(/\r?\n/).map(trimBullet).filter(Boolean);
-const flags = /\b(no experience|no exposure|no prior|not familiar|unfamiliar|never used|learning|currently studying|interested in|want to learn|plan to learn|aspire)\b/;
+const flags = /\b(no experience|(?:do not|don't|did not|didn't) have experience|no exposure|no prior|not familiar|unfamiliar|never used|learning|currently studying|interested in|want to learn|plan to learn|aspire)\b/;
 const action = /\b(built|shipped|designed|created|deployed|developed|implemented|led|evaluated|tested|migrated|maintained|published|delivered|wrote|refactored|used|worked|contributed|cut|improved|reduced)\b/;
 const optional = /\b(preferred|nice.to.have|bonus|helpful|desirable|optional|a plus)\b/;
 
@@ -67,11 +67,19 @@ export function analyze(resume, posting, strategy = 'aliases') {
   }
   const evidence = new Map();
   for (const [index, quote] of linesOf(resume).entries()) {
-    const line = normalize(quote);
-    const level = flags.test(line) ? 0 : action.test(line) ? 2 : 1;
-    if (!level) continue;
-    for (const name of matches(line, vocabulary)) {
-      if (!evidence.has(name) || evidence.get(name).level < level) evidence.set(name, { quote, level, line: index + 1 });
+    const clauses = normalize(quote).split(/\bbut\b|[;!]|\.\s|,\s+(?=never|do not|don't|no experience)/);
+    for (const clause of clauses) {
+      if (flags.test(clause)) continue;
+      const level = action.test(clause) ? 2 : 1;
+      for (const name of matches(clause, vocabulary)) {
+        const denied = vocabulary[name].some(alias => new RegExp(
+          '\\bwithout\\s+(?:using\\s+)?' + escapeRegExp(alias) + '(?:$|[^a-z0-9])', 'i'
+        ).test(clause));
+        if (denied) continue;
+        if (!evidence.has(name) || evidence.get(name).level < level) {
+          evidence.set(name, { quote, level, line: index + 1 });
+        }
+      }
     }
   }
   const rows = Array.from(requirements.values(), r => ({...r, evidence: evidence.get(r.name) ?? null}));
